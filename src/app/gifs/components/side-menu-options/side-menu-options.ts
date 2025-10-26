@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-side-menu-options',
+  selector: 'gifs-side-menu-options',
   imports: [],
   templateUrl: './side-menu-options.html',
   styleUrl: './side-menu-options.css',
