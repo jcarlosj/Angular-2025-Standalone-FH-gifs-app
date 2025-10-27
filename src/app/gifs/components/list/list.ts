@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
+import { ListItem } from "./list-item/list-item";
 
 @Component({
   selector: 'gif-list',
-  imports: [],
+  imports: [ListItem],
   templateUrl: './list.html',
   styleUrl: './list.css',
 })

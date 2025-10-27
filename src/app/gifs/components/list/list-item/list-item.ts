@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-list-item',
+  selector: 'gif-list-item',
   imports: [],
   templateUrl: './list-item.html',
   styleUrl: './list-item.css',
