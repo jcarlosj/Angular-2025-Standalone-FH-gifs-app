@@ -4,6 +4,6 @@ export const environment = {
   appName: 'Gifs',
   appVersion: '9',
   appSlogan: 'Manage your gifs',
-  apiKeyGiphy: '41kSedYo8fgY6Ofp5SH6snPYPBMrz8FL'
-  // URL Refs
+  apiKeyGiphy: '41kSedYo8fgY6Ofp5SH6snPYPBMrz8FL',
+  apiUrlGiphy: 'https://api.giphy.com/v1'
 };
