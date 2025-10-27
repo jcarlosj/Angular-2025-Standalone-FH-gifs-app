@@ -3,7 +3,7 @@ export const environment = {
   apiUrl: '',
   appName: 'Gifs',
   appVersion: '9',
-  appSlogan: 'Manage your actions and activities'
-  // API Keys
+  appSlogan: 'Manage your actions and activities',
+  apiKeyGiphy: '41kSedYo8fgY6Ofp5SH6snPYPBMrz8FL'
   // URL Refs
 };
