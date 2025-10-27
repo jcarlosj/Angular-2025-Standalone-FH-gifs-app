@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
   selector: 'gif-list-item',
@@ -7,5 +7,5 @@ import { Component } from '@angular/core';
   styleUrl: './list-item.css',
 })
 export class ListItem {
-
+  imageUrl = input.required<string>();
 }

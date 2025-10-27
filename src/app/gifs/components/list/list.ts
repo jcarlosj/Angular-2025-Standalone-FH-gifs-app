@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { ListItem } from "./list-item/list-item";
 
 @Component({
@@ -8,5 +8,5 @@ import { ListItem } from "./list-item/list-item";
   styleUrl: './list.css',
 })
 export class List {
-
+  gifList = input.required<string[]>();
 }
