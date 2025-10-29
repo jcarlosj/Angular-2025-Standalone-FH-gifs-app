@@ -1,5 +1,6 @@
 import { Component, input } from '@angular/core';
 import { ListItem } from "./list-item/list-item";
+import { Gif } from '../../interfaces/gif-interface';
 
 @Component({
   selector: 'gif-list',
@@ -8,5 +9,5 @@ import { ListItem } from "./list-item/list-item";
   styleUrl: './list.css',
 })
 export class List {
-  gifList = input.required<string[]>();
+  gifList = input.required<Gif[]>();
 }

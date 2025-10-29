@@ -1,7 +1,7 @@
 <!-- https://flowbite.com/docs/components/gallery/ -->
 
 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-  @for (url of gifList(); track url ) {
-    <gif-list-item [imageUrl]="url" />
+  @for (gif of gifList(); track gif ) {
+    <gif-list-item [imageUrl]="gif.url" />
   }
 </div>

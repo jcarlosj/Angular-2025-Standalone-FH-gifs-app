@@ -12,9 +12,11 @@ import { GifMapper } from '../mapper/gif.mapper';
 export class GifsService {
   private http = inject( HttpClient );
   trendingGifs = signal<Gif[]>([]);
+  trendingGifsLoading = signal<boolean>( true );
 
   constructor() {
     this.loadTrendingGifs();
+    console.log( 'GifsService' );
   }
 
   loadTrendingGifs() {
@@ -26,8 +28,9 @@ export class GifsService {
     }).subscribe( ( res ) => {
       // console.log({ res });
       const gifs = GifMapper.mapGiphyItemsToGifArray( res.data );   // Mapea solo los campos que nos interesan de la peticion
-      this.trendingGifs.set( gifs );                                // Actualizamos nuestros datos en el Signal
-      console.log( gifs );                                          // Mostramos los datos procesados por el Mapper
+      this.trendingGifs.set( gifs );
+      this.trendingGifsLoading.set( false );                             // Actualizamos nuestros datos en el Signal
+      console.log({ gifs });                                          // Mostramos los datos procesados por el Mapper
     });
   }
 }
