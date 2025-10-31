@@ -35,17 +35,12 @@ export class GifsService {
   }
 
   searchGifs( query: string ) {
-    this.http.get<GiphyResponse>(`${ environment.apiUrlGiphy }/gifs/search`, {
+    return this.http.get<GiphyResponse>(`${ environment.apiUrlGiphy }/gifs/search`, {
       params: {
         api_key: environment.apiKeyGiphy,
         q: query,
         limit: 20
       }
-    }).subscribe( ( res ) => {
-      // console.log({ res });
-      const gifs = GifMapper.mapGiphyItemsToGifArray( res.data );   // Mapea solo los campos que nos interesan de la peticion
-
-      console.log({ search: gifs });                                          // Mostramos los datos procesados por el Mapper
     });
   }
 }
