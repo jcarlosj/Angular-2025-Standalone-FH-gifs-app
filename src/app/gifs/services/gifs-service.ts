@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, signal } from '@angular/core';
 import { environment } from '@environments/environment';
 
 import type { GiphyResponse } from '../interfaces/giphy.interfaces';
@@ -14,6 +14,9 @@ export class GifsService {
   private http = inject( HttpClient );
   trendingGifs = signal<Gif[]>([]);
   trendingGifsLoading = signal<boolean>( true );
+  // Record es un generico incorporado en TypeScript que permite definir un objeto cuyas claves y valores tienen tipos específicos.
+  searchHistory = signal<Record<string, Gif[]>>({});                            // Historial de busquedas ( clave: termino de busqueda, valor: array de gifs )
+  searchHistoryKeys = computed( () => Object.keys( this.searchHistory() ) );    // Claves del historial de busquedas, cada vez que se actualice el historial, se recalcula o refresca gracias a computed
 
   constructor() {
     this.loadTrendingGifs();
@@ -48,8 +51,18 @@ export class GifsService {
       tap( ( res ) => {
         console.log({ res });
       }),
-      map( ( res ) => GifMapper.mapGiphyItemsToGifArray( res.data ) )
+      map( ( res ) => GifMapper.mapGiphyItemsToGifArray( res.data ) ),
       // TODO: Historial de busquedas
+      tap( ( gifs ) => {
+        const currentHistory = this.searchHistory();
+
+        this.searchHistory.update( ( history ) => ({
+          ...history,
+          [ query.toLowerCase() ]: gifs
+        }));
+
+        console.log({ currentHistory, updatedHistory: this.searchHistory() });
+      })
     );
   }
 }
