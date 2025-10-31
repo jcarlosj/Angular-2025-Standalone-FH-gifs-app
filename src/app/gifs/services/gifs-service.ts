@@ -5,6 +5,7 @@ import { environment } from '@environments/environment';
 import type { GiphyResponse } from '../interfaces/giphy.interfaces';
 import { Gif } from '../interfaces/gif-interface';
 import { GifMapper } from '../mapper/gif.mapper';
+import { map, tap } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -41,6 +42,14 @@ export class GifsService {
         q: query,
         limit: 20
       }
-    });
+    })
+    .pipe(
+      // Disparar efectos secundarios sin modificar la respuesta
+      tap( ( res ) => {
+        console.log({ res });
+      }),
+      map( ( res ) => GifMapper.mapGiphyItemsToGifArray( res.data ) )
+      // TODO: Historial de busquedas
+    );
   }
 }

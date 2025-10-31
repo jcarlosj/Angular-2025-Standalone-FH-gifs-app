@@ -19,10 +19,9 @@ export default class SearchPage {
   onSearch(query: string) {
     console.log({ query });
     this.gifsService.searchGifs( query ).subscribe( ( res ) => {
-      // console.log({ res });
-      const gifs = GifMapper.mapGiphyItemsToGifArray( res.data );   // Mapea solo los campos que nos interesan de la peticion
-      this.gifs.set( gifs );
-      console.log({ search: gifs });                                          // Mostramos los datos procesados por el Mapper
+
+      this.gifs.set( res );                                          // Mostramos los datos procesados por el Mapper
+      console.log({ res });
     });
   }
 }
