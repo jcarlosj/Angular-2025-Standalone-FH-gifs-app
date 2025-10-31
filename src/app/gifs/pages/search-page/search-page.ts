@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
+import { List } from '../../components/list/list';
 
 @Component({
   selector: 'app-search-page',
-  imports: [],
+  imports: [List],
   templateUrl: './search-page.html',
   styleUrl: './search-page.css',
 })
