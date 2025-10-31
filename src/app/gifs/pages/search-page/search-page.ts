@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+
 import { List } from '../../components/list/list';
+import { GifsService } from '../../services/gifs-service';
 
 @Component({
   selector: 'app-search-page',
@@ -8,5 +10,10 @@ import { List } from '../../components/list/list';
   styleUrl: './search-page.css',
 })
 export default class SearchPage {
+  gifsService = inject( GifsService );
 
+  onSearch(query: string) {
+    console.log({ query });
+    this.gifsService.searchGifs( query );
+  }
 }
