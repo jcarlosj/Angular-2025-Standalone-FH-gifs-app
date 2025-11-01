@@ -20,7 +20,20 @@ const loadFromLocalStorage = () => {
 })
 export class GifsService {
   private http = inject( HttpClient );
-  trendingGifs = signal<Gif[]>([]);
+
+  // Agrupar los gifs de trending en grupos de 3
+  trendingGifGrouped = computed<Gif[][]>( () => {
+    const groups = [];
+
+    for( let i = 0; i < this.trendingGifs().length; i += 3 ) {
+      groups.push( this.trendingGifs().slice( i, i + 3 ) );
+    }
+
+    console.log(groups);
+    return groups;
+  });
+
+  trendingGifs = signal<Gif[]>([]);   // Requerimos que los datos se guarden en un array de arrays, asi: [ [ gif, gif, gif ], [ gif, gif, gif ], ... ]
   trendingGifsLoading = signal<boolean>( true );
   // Record es un generico incorporado en TypeScript que permite definir un objeto cuyas claves y valores tienen tipos específicos.
   searchHistory = signal<Record<string, Gif[]>>( loadFromLocalStorage() );                            // Historial de busquedas ( clave: termino de busqueda, valor: array de gifs )
