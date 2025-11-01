@@ -1,11 +1,19 @@
 import { HttpClient } from '@angular/common/http';
-import { computed, inject, Injectable, signal } from '@angular/core';
+import { computed, effect, inject, Injectable, signal } from '@angular/core';
 import { environment } from '@environments/environment';
 
 import type { GiphyResponse } from '../interfaces/giphy.interfaces';
 import { Gif } from '../interfaces/gif-interface';
 import { GifMapper } from '../mapper/gif.mapper';
 import { map, Observable, tap } from 'rxjs';
+
+const GIFS_KEY = 'historyGifs';
+
+const loadFromLocalStorage = () => {
+  const gifsFromLocalStorage = localStorage.getItem(GIFS_KEY) || '{}';            // Record<string, Gif[]>
+
+  return JSON.parse(gifsFromLocalStorage) as Record<string, Gif[]>;
+}
 
 @Injectable({
   providedIn: 'root'
@@ -15,8 +23,13 @@ export class GifsService {
   trendingGifs = signal<Gif[]>([]);
   trendingGifsLoading = signal<boolean>( true );
   // Record es un generico incorporado en TypeScript que permite definir un objeto cuyas claves y valores tienen tipos específicos.
-  searchHistory = signal<Record<string, Gif[]>>({});                            // Historial de busquedas ( clave: termino de busqueda, valor: array de gifs )
+  searchHistory = signal<Record<string, Gif[]>>( loadFromLocalStorage() );                            // Historial de busquedas ( clave: termino de busqueda, valor: array de gifs )
   searchHistoryKeys = computed( () => Object.keys( this.searchHistory() ) );    // Claves del historial de busquedas, cada vez que se actualice el historial, se recalcula o refresca gracias a computed
+
+  // Efecto secundario ( effect ) para guardar en localStorage el historial de busquedas, es decir: cada que searchHistory cambie, se ejecuta este efecto
+  saveGifsToLocalStorage = effect( () => {
+    localStorage.setItem(GIFS_KEY, JSON.stringify( this.searchHistory() ));
+  });
 
   constructor() {
     this.loadTrendingGifs();
