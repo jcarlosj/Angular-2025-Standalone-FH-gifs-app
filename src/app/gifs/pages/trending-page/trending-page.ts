@@ -35,9 +35,11 @@ export default class TrendingPage {
     const isAtBottom = scrollTop + clientHeight + additionalHeight >= scrollHeight;   // Verifica si el usuario ha llegado al final del contenedor.
     console.log({ isAtBottom });
 
+    // Valida que se ha llegado al final del contenedor que despliega los gifs
     if (isAtBottom) {
       console.log('Cargar mas gifs de trending...');
       // Aqui se podria llamar a un metodo del servicio para cargar mas gifs
+      this.gifsService.loadTrendingGifs();    // Carga mas gifs de trending
     }
   }
 }

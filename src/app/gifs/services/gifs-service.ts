@@ -6,6 +6,7 @@ import type { GiphyResponse } from '../interfaces/giphy.interfaces';
 import { Gif } from '../interfaces/gif-interface';
 import { GifMapper } from '../mapper/gif.mapper';
 import { map, Observable, tap } from 'rxjs';
+import TrendingPage from '../pages/trending-page/trending-page';
 
 const GIFS_KEY = 'historyGifs';
 
@@ -34,7 +35,8 @@ export class GifsService {
   });
 
   trendingGifs = signal<Gif[]>([]);   // Requerimos que los datos se guarden en un array de arrays, asi: [ [ gif, gif, gif ], [ gif, gif, gif ], ... ]
-  trendingGifsLoading = signal<boolean>( true );
+  trendingGifsLoading = signal<boolean>( false );
+  trendingPage = signal<number>(0);   // Pagina actual de gifs de trending
   // Record es un generico incorporado en TypeScript que permite definir un objeto cuyas claves y valores tienen tipos específicos.
   searchHistory = signal<Record<string, Gif[]>>( loadFromLocalStorage() );                            // Historial de busquedas ( clave: termino de busqueda, valor: array de gifs )
   searchHistoryKeys = computed( () => Object.keys( this.searchHistory() ) );    // Claves del historial de busquedas, cada vez que se actualice el historial, se recalcula o refresca gracias a computed
@@ -50,17 +52,27 @@ export class GifsService {
   }
 
   loadTrendingGifs() {
+
+    // Evitar llamadas concurrentes
+    if( this.trendingGifsLoading() )
+      return;
+
+    this.trendingGifsLoading.set( true );                              // Indicamos que estamos cargando los gifs de trending
+
     this.http.get<GiphyResponse>(`${ environment.apiUrlGiphy }/gifs/trending`, {
       params: {
         api_key: environment.apiKeyGiphy,
-        limit: 20
+        limit: 20,
+        offset: this.trendingPage() * 20    // Paginacion: cada pagina tiene 20 gifs
       }
     }).subscribe( ( res ) => {
       // console.log({ res });
-      const gifs = GifMapper.mapGiphyItemsToGifArray( res.data );   // Mapea solo los campos que nos interesan de la peticion
-      this.trendingGifs.set( gifs );
-      this.trendingGifsLoading.set( false );                             // Actualizamos nuestros datos en el Signal
-      console.log({ gifs });                                          // Mostramos los datos procesados por el Mapper
+      const gifs = GifMapper.mapGiphyItemsToGifArray( res.data );                   // Mapea solo los campos que nos interesan de la peticion
+
+      this.trendingGifs.update( ( currentGifs ) => [ ...currentGifs, ...gifs ] );   // Actualizamos el Signal con los nuevos gifs ( agregandolos al final )
+      this.trendingPage.update( ( currentPage ) => currentPage + 1 );               // Incrementamos la pagina actual
+      this.trendingGifsLoading.set( false );                                        // Actualizamos nuestros datos en el Signal
+      console.log({ gifs });                                                        // Mostramos los datos procesados por el Mapper
     });
   }
 
